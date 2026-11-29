@@ -3,15 +3,10 @@ from pathlib import Path
 
 def part1(lines):
     lines = padding(lines) 
-    for line in lines :
-        print(line)   
     score = 0
-    print(lines)
     for i in range (1,len(lines)-1):
         for j in range (1,len(lines[1])-1):
             score+=check_seuil(lines, i, j, 4)
-    for line in lines :
-        print(line)
     return score, lines
 
 def padding(lines) :
@@ -33,20 +28,16 @@ def check_seuil(tab, i, j, seuil):
         if tab[i][j]=="@":
             tab[i]=tab[i][:j]+"x"+tab[i][j+1:]
             return 1
-
     return 0
 
 
 def part2(lines):
     score = 0
-    score_add =1
+    score_add = 1
     while score_add !=0 :
         score_add, lines = part1(lines)
-        for line in lines :
-            line.replace(".","x")
+        lines = [line.replace("x", ".") for line in lines]
         score+=score_add
-
-
     return score
 
 
@@ -54,5 +45,7 @@ if __name__ == "__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else "input"
     data = (Path(__file__).parent / f"{name}.txt").read_text()
     lines = data.splitlines()
-    print("Part 1:", part1(lines))
-    print("Part 2:", part2(lines))
+    p1 , x =  part1(lines)
+    p2 =  part2(lines)
+    print("Part 1:", p1)
+    print("Part 2:", p2)
